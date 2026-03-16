@@ -1,0 +1,74 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Categoria {
+  FRITO
+  ASSADO
+  EMPADA
+}
+
+model Produto {
+  id          String   @id @default(cuid())
+  nome        String
+  categoria   Categoria
+  precoVenda  Float
+  estoqueMinimo Int   @default(10)
+  ativo       Boolean @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  producao    Producao[]
+  itensVenda  ItemVenda[]
+  perdas      Perda[]
+}
+
+model Producao {
+  id         String   @id @default(cuid())
+  produtoId  String
+  produto    Produto  @relation(fields: [produtoId], references: [id])
+  quantidade Int
+  data       DateTime @default(now())
+  funcionario String?
+  observacao String?
+}
+
+model Venda {
+  id             String     @id @default(cuid())
+  data           DateTime   @default(now())
+  valorTotal     Float
+  formaPagamento String?
+  observacao     String?
+  itens          ItemVenda[]
+}
+
+model ItemVenda {
+  id            String  @id @default(cuid())
+  vendaId       String
+  venda         Venda   @relation(fields: [vendaId], references: [id])
+  produtoId     String
+  produto       Produto @relation(fields: [produtoId], references: [id])
+  quantidade    Int
+  precoUnitario Float
+}
+
+model Perda {
+  id         String   @id @default(cuid())
+  produtoId  String
+  produto    Produto  @relation(fields: [produtoId], references: [id])
+  quantidade Int
+  data       DateTime @default(now())
+  motivo     String?
+}
+
