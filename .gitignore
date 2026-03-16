@@ -1,0 +1,70 @@
+# Dependências
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Arquivos de ambiente
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Build e cache
+.next/
+dist/
+out/
+build/
+.vscode/
+.idea/
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# Banco de dados
+*.db
+*.sqlite
+prisma/*.db
+prisma/*.sqlite
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testes
+coverage/
+.nyc_output/
+
+# Backend específico
+backend/node_modules/
+backend/.env
+backend/dist/
+backend/build/
+backend/prisma/*.db
+backend/prisma/generated/
+
+# Frontend específico
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.env.local
+frontend/.env.production
+frontend/.cache/
+
+# Arquivos de backup
+*.swp
+*.swo
+*~
+*.bak
+
+# Vercel
+.vercel
