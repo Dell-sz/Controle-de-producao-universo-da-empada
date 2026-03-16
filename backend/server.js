@@ -1,35 +1,58 @@
 const express = require('express');
 const cors = require('cors');
 const { PrismaClient } = require('@prisma/client');
-require('dotenv').config();
 
 const app = express();
 const prisma = new PrismaClient();
-
 const PORT = process.env.PORT || 3001;
 
-// Middleware
-app.use(cors());
+// Middlewares
+app.use(cors({
+  origin: ['http://localhost:3000', 'http://127.0.0.1:3000'],
+  credentials: true
+}));
 app.use(express.json());
 
-// Health check
-app.get('/api/health', async (req, res) => {
+// Rota de teste
+app.get('/api/health', (req, res) => {
+  res.json({ 
+    status: 'OK', 
+    timestamp: new Date(),
+    message: 'Backend funcionando!'
+  });
+});
+
+// ROTAS DE PRODUTOS
+app.get('/api/produtos', async (req, res) => {
   try {
-    await prisma.$connect();
-    res.json({ status: 'OK', message: '🚀 Backend rodando na porta ' + PORT });
+    const produtos = await prisma.produto.findMany({
+      where: { ativo: true }
+    });
+    res.json(produtos);
   } catch (error) {
-    res.status(500).json({ error: 'Erro na conexão com banco' });
+    res.status(500).json({ erro: error.message });
   }
 });
 
-// TODO: Add routes for /api/produtos, /api/producao, /api/vendas etc.
-// Import from routes/ once implemented
-
-app.listen(PORT, () => {
-  console.log(`🚀 Backend rodando na porta ${PORT}`);
+app.post('/api/produtos', async (req, res) => {
+  try {
+    const { nome, categoria, precoVenda, estoqueMinimo } = req.body;
+    const produto = await prisma.produto.create({
+      data: {
+        nome,
+        categoria,
+        precoVenda: parseFloat(precoVenda),
+        estoqueMinimo: parseInt(estoqueMinimo) || 10
+      }
+    });
+    res.json(produto);
+  } catch (error) {
+    res.status(500).json({ erro: error.message });
+  }
 });
 
-process.on('SIGINT', async () => {
-  await prisma.$disconnect();
-  process.exit(0);
+// Iniciar servidor
+app.listen(PORT, () => {
+  console.log(`✅ Servidor rodando em http://localhost:${PORT}`);
+  console.log(`📡 Teste: http://localhost:${PORT}/api/health`);
 });

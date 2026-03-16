@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -13,35 +7,29 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum Categoria {
-  FRITO
-  ASSADO
-  EMPADA
-}
-
 model Produto {
-  id          String   @id @default(cuid())
-  nome        String
-  categoria   Categoria
-  precoVenda  Float
-  estoqueMinimo Int   @default(10)
-  ativo       Boolean @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  producao    Producao[]
-  itensVenda  ItemVenda[]
-  perdas      Perda[]
+  id             String   @id @default(cuid())
+  nome           String
+  categoria      Categoria
+  precoVenda     Float
+  estoqueMinimo  Int      @default(10)
+  ativo          Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  producao       Producao[]
+  itensVenda     ItemVenda[]
+  perdas         Perda[]
 }
 
 model Producao {
-  id         String   @id @default(cuid())
-  produtoId  String
-  produto    Produto  @relation(fields: [produtoId], references: [id])
-  quantidade Int
-  data       DateTime @default(now())
+  id          String   @id @default(cuid())
+  produtoId   String
+  produto     Produto  @relation(fields: [produtoId], references: [id])
+  quantidade  Int
+  data        DateTime @default(now())
   funcionario String?
-  observacao String?
+  observacao  String?
 }
 
 model Venda {
@@ -54,11 +42,11 @@ model Venda {
 }
 
 model ItemVenda {
-  id            String  @id @default(cuid())
+  id            String   @id @default(cuid())
   vendaId       String
-  venda         Venda   @relation(fields: [vendaId], references: [id])
+  venda         Venda    @relation(fields: [vendaId], references: [id])
   produtoId     String
-  produto       Produto @relation(fields: [produtoId], references: [id])
+  produto       Produto  @relation(fields: [produtoId], references: [id])
   quantidade    Int
   precoUnitario Float
 }
@@ -72,3 +60,8 @@ model Perda {
   motivo     String?
 }
 
+enum Categoria {
+  FRITO
+  ASSADO
+  EMPADA
+}
