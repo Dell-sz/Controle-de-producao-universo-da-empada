@@ -5,53 +5,77 @@ interface Produto {
   nome: string;
   categoria: string;
   precoVenda: number;
+  estoqueMinimo?: number;
 }
 
 interface TabelaProdutosProps {
   produtos: Produto[];
+  showEstoque?: boolean;
 }
 
-export default function TabelaProdutos({ produtos }: TabelaProdutosProps) {
+export default function TabelaProdutos({ produtos, showEstoque = false }: TabelaProdutosProps) {
   const getCategoriaBadge = (categoria: string) => {
-    const colors = {
+    const colors: Record<string, string> = {
       FRITO: 'bg-yellow-100 text-yellow-800',
       ASSADO: 'bg-orange-100 text-orange-800',
       EMPADA: 'bg-purple-100 text-purple-800',
     };
-    return colors[categoria as keyof typeof colors] || 'bg-gray-100 text-gray-800';
+    return colors[categoria] || 'bg-gray-100 text-gray-800';
   };
 
-  if (produtos.length === 0) {
+  const getCategoriaIcon = (categoria: string) => {
+    const icons: Record<string, string> = {
+      FRITO: '🍗',
+      ASSADO: '🥩',
+      EMPADA: '🥟',
+    };
+    return icons[categoria] || '📦';
+  };
+
+  if (!produtos || produtos.length === 0) {
     return (
-      <div className="text-center py-8">
-        <ArchiveIcon className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-        <p className="text-gray-500">Nenhum produto cadastrado</p>
+      <div className="text-center py-8 text-gray-500">
+        <span className="text-4xl mb-2">📭</span>
+        <p>Nenhum produto cadastrado</p>
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border">
-      <table className="min-w-full divide-y divide-gray-200">
-        <thead className="bg-gray-50">
-          <tr>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Produto</th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Categoria</th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Preço</th>
+    <div className="overflow-x-auto">
+      <table className="min-w-full">
+        <thead>
+          <tr className="border-b">
+            <th className="text-left py-3 px-4 text-sm font-semibold text-gray-600">Produto</th>
+            <th className="text-left py-3 px-4 text-sm font-semibold text-gray-600">Categoria</th>
+            <th className="text-left py-3 px-4 text-sm font-semibold text-gray-600">Preço</th>
+            {showEstoque && (
+              <th className="text-left py-3 px-4 text-sm font-semibold text-gray-600">Estoque Mínimo</th>
+            )}
           </tr>
         </thead>
-        <tbody className="bg-white divide-y divide-gray-200">
+        <tbody>
           {produtos.map((produto) => (
-            <tr key={produto.id} className="hover:bg-gray-50">
-              <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{produto.nome}</td>
-              <td className="px-6 py-4 whitespace-nowrap">
+            <tr key={produto.id} className="border-b hover:bg-gray-50 transition-colors">
+              <td className="py-3 px-4 text-sm text-gray-800">
+                <div className="flex items-center gap-2">
+                  <span>{getCategoriaIcon(produto.categoria)}</span>
+                  {produto.nome}
+                </div>
+              </td>
+              <td className="py-3 px-4">
                 <span className={`px-2 py-1 rounded-full text-xs font-medium ${getCategoriaBadge(produto.categoria)}`}>
                   {produto.categoria}
                 </span>
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                R$ {produto.precoVenda.toFixed(2)}
+              <td className="py-3 px-4 text-sm text-gray-800">
+                R$ {produto.precoVenda?.toFixed(2) || '0.00'}
               </td>
+              {showEstoque && (
+                <td className="py-3 px-4 text-sm text-gray-800">
+                  {produto.estoqueMinimo || 10}
+                </td>
+              )}
             </tr>
           ))}
         </tbody>

@@ -2,31 +2,23 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { 
-  HomeIcon, 
-  CubeIcon, 
-  ShoppingCartIcon, 
-  ChartBarIcon,
-  DocumentReportIcon,
-  ArchiveIcon,
-  ClipboardListIcon
-} from '@heroicons/react/outline';
 
+// Usando ícones como elementos HTML (mais simples e sem erros)
 const menuItems = [
-  { name: 'Dashboard', href: '/', icon: HomeIcon },
-  { name: 'Produção', href: '/producao', icon: CubeIcon },
-  { name: 'Vendas', href: '/vendas', icon: ShoppingCartIcon },
-  { name: 'Estoque', href: '/estoque', icon: ArchiveIcon },
-  { name: 'Produtos', href: '/produtos', icon: ClipboardListIcon },
-  { name: 'Relatórios', href: '/relatorios', icon: DocumentReportIcon },
-  { name: 'Perdas', href: '/perdas', icon: ChartBarIcon },
+  { name: 'Dashboard', href: '/', icon: '🏠' },
+  { name: 'Produção', href: '/producao', icon: '🏭' },
+  { name: 'Vendas', href: '/vendas', icon: '💰' },
+  { name: 'Estoque', href: '/estoque', icon: '📦' },
+  { name: 'Produtos', href: '/produtos', icon: '🥟' },
+  { name: 'Relatórios', href: '/relatorios', icon: '📊' },
+  { name: 'Perdas', href: '/perdas', icon: '⚠️' },
 ];
 
 export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <div className="w-64 bg-gradient-to-b from-purple-800 to-indigo-900 text-white shadow-2xl">
+    <div className="w-64 bg-gradient-to-b from-purple-800 to-indigo-900 text-white">
       <div className="p-6">
         <h1 className="text-2xl font-bold flex items-center gap-2">
           <span className="text-3xl">🥟</span>
@@ -42,13 +34,13 @@ export default function Sidebar() {
             <Link
               key={item.name}
               href={item.href}
-              className={`flex items-center gap-3 px-6 py-3 text-sm transition-all duration-200 ${
+              className={`flex items-center gap-3 px-6 py-3 text-sm transition-all ${
                 isActive 
-                  ? 'bg-white bg-opacity-20 border-l-4 border-yellow-400 text-white shadow-md' 
-                  : 'text-purple-100 hover:bg-white hover:bg-opacity-10 hover:shadow-md'
-              } hover-scale`}
+                  ? 'bg-white bg-opacity-20 border-l-4 border-yellow-400 text-white' 
+                  : 'text-purple-100 hover:bg-white hover:bg-opacity-10'
+              }`}
             >
-              <item.icon className="h-5 w-5" />
+              <span className="text-xl">{item.icon}</span>
               {item.name}
             </Link>
           );

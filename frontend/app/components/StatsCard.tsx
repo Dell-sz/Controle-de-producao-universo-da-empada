@@ -4,7 +4,7 @@ interface StatsCardProps {
   title: string;
   value: string | number;
   icon: React.ReactNode;
-  color: 'blue' | 'green' | 'yellow' | 'red' | 'purple';
+  color: 'blue' | 'green' | 'yellow' | 'red' | 'purple' | 'orange' | 'rose' | 'emerald';
   trend?: number;
 }
 
@@ -14,6 +14,9 @@ const colorClasses = {
   yellow: 'from-yellow-500 to-yellow-600',
   red: 'from-red-500 to-red-600',
   purple: 'from-purple-500 to-purple-600',
+  orange: 'from-orange-500 to-orange-600',
+  rose: 'from-rose-500 to-rose-600',
+  emerald: 'from-emerald-500 to-emerald-600',
 };
 
 export default function StatsCard({ title, value, icon, color, trend }: StatsCardProps) {
